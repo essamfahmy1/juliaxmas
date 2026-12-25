@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e79db4">
+<title>Julia's ugly Christmas sweater</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 4 2 10l3 7 4-2v13h14V15l4 2 3-7-8-6q-6 5-12 0z' fill='%23f8bfd0' stroke='%234b2439' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 23l-4-4q-1-4 2-4l2 2 2-2q3 0 2 4z' fill='%23d9364c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<section id="chest">
+  <h1 class="sr">Merry Christmas, Julia</h1>
+  <p class="neck-tag" id="neck-tag"><b>One size fits Julia</b><span>knitted in Canada</span></p>
+  <div id="bulbs" class="layer"></div>
+  <button id="nose" class="nose" type="button" aria-label="Boop the nose"></button>
+  <button id="battery" class="battery" type="button" aria-pressed="false">
+    <span class="switch" aria-hidden="true"><i></i></span>
+    <span id="battery-text">Turn on sweater</span>
+  </button>
+</section>
+
+<section id="cats">
+  <h2 class="sr">Inspected by four cats</h2>
+  <p class="label" id="cats-label">This garment was inspected by four professionals. Poke one for feedback.</p>
+  <div id="cat-spots" class="layer"></div>
+</section>
+
+<section id="tree">
+  <h2 class="sr">Open stuff</h2>
+  <p class="label" id="tree-label">Six presents, all for you. Shake the tree too, something lives in it.</p>
+  <button id="tree-shake" class="ghost" type="button" aria-label="Shake the Christmas tree"></button>
+  <div id="gifts" class="layer"></div>
+</section>
+
+<section id="far">
+  <h2 class="sr">Too far</h2>
+  <p class="label clock" id="clock-me"></p>
+  <p class="label clock" id="clock-her"></p>
+  <div class="far-controls" id="far-controls">
+    <p class="label" id="far-label" aria-live="polite">Someone put an ocean between us. Pull the yarn to fix it.</p>
+    <button class="sewn" id="tug" type="button">Pull the yarn</button>
+  </div>
+</section>
+
+<section id="wall">
+  <div class="flow">
+    <h2 class="sr" id="wall-title"></h2>
+    <div id="photos"></div>
+  </div>
+</section>
+
+<section id="vault">
+  <h2 class="sr">Top secret</h2>
+  <div class="flow">
+    <div id="vault-box" class="vault-box" aria-hidden="true"></div>
+    <form id="vault-form" class="label vault-form" autocomplete="off">
+      <p><b>This one is locked.</b> It opens with our anniversary. Day first, like a civilised person.</p>
+      <div class="digits">
+        <label>Day<input id="dd" inputmode="numeric" maxlength="2" required pattern="[0-9]{1,2}"></label>
+        <label>Month<input id="mm" inputmode="numeric" maxlength="2" required pattern="[0-9]{1,2}"></label>
+        <label>Year<input id="yyyy" inputmode="numeric" maxlength="4" required pattern="[0-9]{4}"></label>
+      </div>
+      <button class="sewn" type="submit">Try the lock</button>
+      <p id="vault-says" role="status"></p>
+    </form>
+    <div id="vault-open" class="label vault-open" hidden>
+      <p><b>You remembered.</b> Here are your Robux.</p>
+      <output id="gift-code"></output>
+      <button class="sewn" id="copy" type="button">Copy the code</button>
+      <p id="gift-note"></p>
+      <p><a href="https://www.roblox.com/redeem" target="_blank" rel="noopener noreferrer">Redeem it on Roblox</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="hem">
+  <div class="lining" id="lining">
+    <p id="secret"></p>
+    <p class="big" id="secret-big"></p>
+    <button class="sewn" id="reknit" type="button">Knit it back</button>
+  </div>
+  <div class="care" id="care">
+    <p><b>100% acrylic<br>100% yours</b></p>
+    <ul>
+      <li><svg viewBox="0 0 32 32"><path d="M3 9l4 17h18l4-17M3 10q3 3 6.500 0t6.500 0 6.500 0 6.500 0"/><path d="M16 23l-4-4q0-3 2.500-2.500L16 18l1.500-1.500Q20 16 20 19z"/></svg>Wash in happy tears only</li>
+      <li><svg viewBox="0 0 32 32"><path d="M4 24q0-9 9-9h13l2 9zM12 15q0-6 5-6h8l1 6M4 4l24 25M28 4L4 29"/></svg>Do not iron. It is a website</li>
+      <li><svg viewBox="0 0 32 32"><path d="M4 4h24v24H4z"/><circle cx="16" cy="16" r="9"/><path d="M12 16v-4l2 2h4l2-2v4q0 4-4 4t-4-4z"/></svg>Remove cats before drying</li>
+      <li><svg viewBox="0 0 32 32"><path d="M16 4l13 23H3zM16 12v8M16 23v1"/></svg>May cause missing me</li>
+    </ul>
+  </div>
+  <div class="thread" id="thread">
+    <p class="label">Loose thread. Do NOT pull.</p>
+    <button type="button" id="pull" aria-label="Pull the loose thread">
+      <svg viewBox="0 0 60 110" aria-hidden="true"><path class="yarn-dark" d="M30 0c-14 18 16 26 2 44s-22 18-8 32 14 18 2 32"/><path class="yarn" d="M30 0c-14 18 16 26 2 44s-22 18-8 32 14 18 2 32"/></svg>
+    </button>
+  </div>
+</section>
+
+</main>
+
+<dialog id="card" aria-labelledby="card-title">
+  <div class="sheet">
+    <button class="close" id="close" type="button" aria-label="Close"></button>
+    <h2 id="card-title"></h2>
+    <div id="card-body"></div>
+  </div>
+</dialog>
+
+<noscript><p class="label">This sweater needs JavaScript to be this ugly.</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/knit.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/seal.js"></script>
+<script src="js/sealed.js"></script>
+<script src="js/gifts.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
