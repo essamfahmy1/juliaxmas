@@ -28,7 +28,7 @@ const CONFIG = {
     },
     luka: {
       job: 'innocent (alleged)',
-      lines: ['I am all white because I am pure.', 'Named after a god of mischief. No comment.', 'Whatever broke, it was Leo.', 'I was asleep the whole time. Ask anyone.'],
+      lines: ['I am all white because I am pure.', 'I have never done anything wrong. Ever.', 'Whatever broke, it was Leo.', 'I was asleep the whole time. Ask anyone.'],
     },
     lola: {
       job: 'actually in charge',
@@ -50,7 +50,7 @@ const CONFIG = {
     hint: 'Grab a plate.',
     done: 'Eight plates. The belt is empty and I still have reasons left.',
     reasons: [
-      'Leo, Luka, Loki, Lola. You picked a letter and committed to it four times.',
+      'I would take a bad day with you over a good day with anyone else.',
       'You are the best part of my day and second place is not close.',
       'You can make a phone screen feel like a room we are both in.',
       'You eat noodles that fight back and you call it dinner.',
@@ -98,7 +98,7 @@ const CONFIG = {
       'Dear Julia,',
       'I wanted to wrap something and put it under your tree. Geography had other plans, so I made you a sweater instead. It is enormous, it is hideous, and you cannot wear it. Merry Christmas.',
       'Here is what I wanted to say under all this wool. Being far from you is hard. Being yours is easy. I would pick us with an ocean in the middle over anybody else living next door, every single time.',
-      'I love how much you love things. Your cats, your noodles, your pink and your blue. I still cannot believe I made the list.',
+      'I love how much you love things. Your cats, your buldak, your pink and your blue. I still cannot believe I made the list.',
       'One Christmas we will be in the same room, defending a real tree from four real cats. Until then I am right here, a few time zones over, thinking about you.',
       'I love you.',
     ],
