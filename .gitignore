@@ -1,3 +1,8 @@
 tools/
 .DS_Store
 Thumbs.db
+
+# original photos: some have GPS coordinates inside. The site uses the clean copies.
+site/photos/IMG_*
+site/photos/3D59FFAD-*
+site/photos/9C5C46E5-*

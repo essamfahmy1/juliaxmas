@@ -414,10 +414,7 @@ function tick() {
 }
 tick(); setInterval(tick, 15000);
 
-/* ================= 5. the wall ================= */
-const hasPhotos = CONFIG.photos.length > 0;
-$('wall-title').textContent = hasPhotos ? 'Us' : 'The kids';
-const wallText = hasPhotos ? 'US' : 'THE KIDS';
+/* ================= 5. the walls: us, then the cats ================= */
 const portraits = [['leo', 'b', 'Leo, employee of the month (self-elected)'], ['loki', 'h', 'Loki and The Tail'], ['luka', 'v', 'Luka, moments before the crime'], ['lola', 'm', 'Lola, CEO']];
 function polaroid(pic, caption, i, big) {
   const card = h('button', { className: 'polaroid', type: 'button', onclick() {
@@ -427,33 +424,59 @@ function polaroid(pic, caption, i, big) {
   card.style.setProperty('--lean', [-4, 3, -2, 5, -5, 2][i % 6] + 'deg');
   return card;
 }
-$('photos').append(...(hasPhotos
-  ? CONFIG.photos.map(({ file, caption = '' }, i) => {
-    const img = () => h('img', { src: file, alt: caption || 'A photo of us' });
-    const small = img(); small.loading = 'lazy';
-    return polaroid(small, caption, i, img);
-  })
-  : portraits.map(([name, bg, caption], i) => {
-    const art = () => {
-      const g = new Grid(38, 44, bg);
-      for (let y = 2; y < 44; y += 6) for (let x = (y / 6) % 2 < 1 ? 2 : 6; x < 38; x += 8) g.set(x, y, 'w');
-      g.rect(0, 36, 38, 8, (x, y) => (y === 0 ? 'k' : (x + y) % 6 < 3 ? 'w' : 'P'));
-      drawCat(g, name, 4, 12, { t: i, happy: name === 'leo' });
-      return g;
-    };
-    return polaroid(knitted(art(), 5), caption, i, () => knitted(art(), innerWidth < 480 ? 6 : 9));
-  })));
+$('photos').append(...portraits.map(([name, bg, caption], i) => {
+  const art = () => {
+    const g = new Grid(38, 44, bg);
+    for (let y = 2; y < 44; y += 6) for (let x = (y / 6) % 2 < 1 ? 2 : 6; x < 38; x += 8) g.set(x, y, 'w');
+    g.rect(0, 36, 38, 8, (x, y) => (y === 0 ? 'k' : (x + y) % 6 < 3 ? 'w' : 'P'));
+    drawCat(g, name, 4, 12, { t: i, happy: name === 'leo' });
+    return g;
+  };
+  return polaroid(knitted(art(), 5), caption, i, () => knitted(art(), innerWidth < 480 ? 6 : 9));
+}));
+
+$('us-photos').append(...CONFIG.photos.map(({ file, small, video, caption, wide, focus }, i) => {
+  const thumb = h('img', { alt: caption, loading: 'lazy', src: small || file });
+  if (focus) thumb.style.objectPosition = focus;
+  const big = () => {
+    if (!video) return h('img', { src: file, alt: caption });
+    const v = h('video', { muted: true, loop: true, playsInline: true, autoplay: !CALM, poster: file, src: video, onclick() { if (v.paused) v.play(); else v.pause(); } });
+    v.setAttribute('aria-label', caption);
+    return v;
+  };
+  const card = polaroid(thumb, caption, i + 1, big);
+  if (wide) card.classList.add('wide');
+  return card;
+}));
+if (!CONFIG.photos.length) $('us').remove();
+else new Scene('us', {
+  fps: 1,
+  rows(k) {
+    k.scale = pickScale(k.cols, 'US', 2);
+    k.host.querySelector('.flow').style.paddingTop = k.px(18 + k.scale * 7 + 10) + 'px';
+    return k.toRows(k.host.querySelector('.flow').offsetHeight) + 16;
+  },
+  base(g, k) {
+    g.rect(0, 0, k.cols, k.rows, 'b');
+    for (let y = 14; y < k.rows; y += 16) g.band(FLAKES, y, 'B', 'b', y % 32 === 14 ? 0 : 5);
+    g.band(HEARTS, 1, 'w', 'r');
+    g.rect(0, 0, k.cols, 1, 'r');
+    g.title('US', k.cx, 17, k.scale, 'w', 'r');
+    g.band(ZIGZAG, k.rows - 4, 'h', 'b');
+  },
+});
+
 new Scene('wall', {
   fps: 1,
   rows(k) {
-    k.scale = pickScale(k.cols, wallText, 2);
+    k.scale = pickScale(k.cols, 'THE KIDS', 2);
     k.host.querySelector('.flow').style.paddingTop = k.px(18 + k.scale * 7 + 10) + 'px';
     return k.toRows(k.host.querySelector('.flow').offsetHeight) + 16;
   },
   base(g, k) {
     g.band(PAWS, 1, 'w', 'h');
     for (let y = 14; y < k.rows; y += 14) { g.band(HEARTS, y, 'P', 'p', y % 28 ? 4 : 0); }
-    g.title(wallText, k.cx, 17, k.scale, 'w', 'r');
+    g.title('THE KIDS', k.cx, 17, k.scale, 'w', 'r');
     g.band(ZIGZAG, k.rows - 4, 'b', 'w');
   },
 });

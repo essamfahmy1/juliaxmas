@@ -128,11 +128,14 @@ section > .clock { min-width: 128px; padding: 7px 20px; line-height: 1.3; }
 .far-controls .label { min-height: 48px; }
 
 /* ---- 5. wall ---- */
-#photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 34px 26px; max-width: 1180px; }
+.photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 34px 26px; max-width: 1180px; }
 .polaroid { position: relative; width: 218px; padding: 12px 12px 10px; border: 0; border-radius: 3px; background: #fffdf8; box-shadow: 0 2px 0 #e9dccb, 0 7px 12px #4b243959; rotate: var(--lean); transform-origin: 50% 0; transition: rotate .3s; }
 .polaroid:hover { rotate: 0deg; }
 .pic { display: block; width: 194px; height: 194px; overflow: hidden; background: var(--blue); }
 .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* pictures of us: one wide one, and two to a row on phones */
+.wide { width: 462px; }
+#us-photos .pic { width: 100%; }
 .pic .cloth { width: 100% !important; height: 102.5% !important; }
 .caption { display: block; min-height: 48px; padding-top: 8px; line-height: 1.3; font-size: 16px; }
 .pin { position: absolute; left: 50%; top: -15px; width: 52px; height: 17px; margin-left: -26px; border: 3px solid #8b93a5; border-radius: 9px 4px 4px 9px; rotate: -8deg; z-index: 1; box-shadow: 0 2px 2px #4b243959; }
@@ -195,7 +198,7 @@ dialog::backdrop { background: #6b2443c9; }
 #card-body { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; font-size: 18px; }
 #card-body > p { max-width: 42ch; text-wrap: pretty; }
 .art { max-width: 100%; display: flex; justify-content: center; }
-.art img { max-width: 100%; max-height: 74vh; display: block; }
+.art img, .art video { max-width: 100%; max-height: 74vh; display: block; }
 .poem { font-size: 21px; font-weight: 700; line-height: 1.4; color: #a81f37; rotate: -1.5deg; }
 .rub { touch-action: none; cursor: grab; } .tap { cursor: pointer; }
 .says { min-height: 5.8em; display: grid; align-content: center; font-size: 20px; font-weight: 700; line-height: 1.4; }
@@ -224,5 +227,11 @@ dialog::backdrop { background: #6b2443c9; }
   .nameplate::before { left: 5px; } .nameplate::after { right: 5px; }
   .gift-tag { font-size: 14px; }
   .polaroid { width: min(218px, 78vw); }
+  #us-photos { gap: 30px 14px; }
+  #us-photos .polaroid { width: min(218px, calc(50vw - 24px)); padding: 9px 9px 8px; }
+  #us-photos .wide { width: min(450px, calc(100vw - 34px)); }
+  #us-photos .pic { height: auto; aspect-ratio: 1; }
+  #us-photos .wide .pic { aspect-ratio: 1.36; }
+  #us-photos .caption { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

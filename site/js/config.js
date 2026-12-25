@@ -11,10 +11,18 @@ const CONFIG = {
   me: { place: 'Canada', timeZone: 'America/Toronto' },
   her: { place: 'Philippines', timeZone: 'Asia/Manila' },
 
-  /* Put pictures in the photos folder, then list them here like this:
-       { file: 'photos/us-1.jpg', caption: 'you, being annoying (cute)' },
-     While this list is empty, the wall shows portraits of the cats instead. */
+  /* The US wall. Each picture is a file in the photos folder.
+     wide: twice as wide. focus: which part shows in the small version (left/right, top/bottom).
+     video: plays when tapped, with "file" as its still picture.
+     Phone photos can have your location hidden inside them, so do not publish originals. */
   photos: [
+    { file: 'photos/boracay.jpg', caption: 'I love Boracay. I have my reasons. (You. It is you.)', wide: true, focus: '50% 40%' },
+    { file: 'photos/lights.jpg', caption: 'Look at this guy. He cannot believe his luck.', focus: '66% 50%' },
+    { file: 'photos/valentines.jpg', caption: 'Valentine\'s dinner. The food never stood a chance.', focus: '50% 38%' },
+    { file: 'photos/booth.jpg', small: 'photos/booth-small.jpg', video: 'photos/video.mp4', caption: 'Tap this one. It moves.' },
+    { file: 'photos/faces.jpg', caption: 'Me: normal face. You: this.', focus: '4% 50%' },
+    { file: 'photos/snap-1.jpg', caption: 'Christmas Julia, early version', focus: '50% 30%' },
+    { file: 'photos/snap-2.jpg', caption: 'Found in the archives. I am never deleting this.', focus: '100% 50%' },
   ],
 
   cats: {
@@ -96,11 +104,13 @@ const CONFIG = {
     title: 'The serious one',
     text: [
       'Dear Julia,',
-      'I wanted to wrap something and put it under your tree. Geography had other plans, so I made you a sweater instead. It is enormous, it is hideous, and you cannot wear it. Merry Christmas.',
-      'Here is what I wanted to say under all this wool. Being far from you is hard. Being yours is easy. I would pick us with an ocean in the middle over anybody else living next door, every single time.',
-      'I love how much you love things. Your cats, your buldak, your pink and your blue. I still cannot believe I made the list.',
-      'One Christmas we will be in the same room, defending a real tree from four real cats. Until then I am right here, a few time zones over, thinking about you.',
-      'I love you.',
+      'You got through all the stupid presents, so I\'ll be serious for a minute.',
+      'The first time I saw you, everybody else went out of focus. I thought that would wear off. It hasn\'t. You still do it to me, even through a phone screen.',
+      'I\'m shy and I overthink everything, and somehow you make me brave. I am terrified of stray dogs, Julia. I would have sat next to ten of them if it meant I got to keep sitting next to you.',
+      'I love how soft you are with every animal you meet. I love that you\'ll pull the most ridiculous face in the middle of a nice restaurant and still be the prettiest person in it. You don\'t even try. It\'s very unfair to everyone else.',
+      'I hate being this far from you. I don\'t just miss the big stuff. I want the boring stuff: groceries with you, arguing about what to eat, a cat asleep on my legs so I can\'t get up. I want so many ordinary days with you that we lose count.',
+      'Sometimes I think about how easily I could have missed you, and it scares me more than the dogs do. I\'m so glad it\'s you.',
+      'I love you. Merry Christmas.',
     ],
   },
 
