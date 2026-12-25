@@ -47,8 +47,8 @@ const BOW = ['.kkk...kkk.', 'krrrk.krrrk', 'krRrrkrrRrk', 'krrrkrkrrrk', '.kkk.k
 
 const CATS = {
   leo: { coat: 'o', chest: 'c', tail: 'o' },
-  luka: { coat: 'w', chest: 'w', tail: 'x' },
-  loki: { coat: 'w', chest: 'w', tail: 'w' },
+  loki: { coat: 'w', chest: 'w', tail: 'x' },
+  luka: { coat: 'w', chest: 'w', tail: 'w' },
   lola: { coat: 'w', chest: 'w', tail: 'x' },
 };
 const near = (x, y, cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
@@ -96,8 +96,8 @@ function drawCat(g, name, x, y, { t = 0, blink = false, happy = false, max = 26,
   }
   if (!hat) return;
   if (name === 'leo') g.sprite(SANTA_HAT, x + 6, y - 3);
-  if (name === 'loki') g.sprite(ANTLERS, x + 3, y - 4);
-  if (name === 'luka') {
+  if (name === 'luka') g.sprite(ANTLERS, x + 3, y - 4);
+  if (name === 'loki') {
     g.rect(x + 3, y + 14, 18, 2, (i) => (i % 4 < 2 ? 'r' : 'c'));
     g.rect(x + 15, y + 16, 3, 6, (i, j) => (j % 4 < 2 ? 'r' : 'c'));
   }

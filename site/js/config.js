@@ -22,11 +22,11 @@ const CONFIG = {
       job: 'orange. says it all.',
       lines: ['It was my day with the brain cell. I lost it.', 'I pushed it off the table for your safety.', 'I know what I did. I would do it again.', 'More petting. Slightly left. LEFT.'],
     },
-    luka: {
+    loki: {
       job: 'tail sold separately',
       lines: ['The tail is limited edition.', 'I dipped it in ink once. Worth it.', 'It follows me everywhere. Very suspicious.', 'You may look at the tail. Briefly.'],
     },
-    loki: {
+    luka: {
       job: 'innocent (alleged)',
       lines: ['I am all white because I am pure.', 'Named after a god of mischief. No comment.', 'Whatever broke, it was Leo.', 'I was asleep the whole time. Ask anyone.'],
     },

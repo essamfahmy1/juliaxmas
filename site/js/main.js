@@ -127,7 +127,7 @@ $('battery').addEventListener('click', () => {
 });
 
 /* ================= 2. the cats ================= */
-const CAT_NAMES = ['leo', 'luka', 'loki', 'lola'];
+const CAT_NAMES = ['leo', 'loki', 'luka', 'lola'];
 const mood = Object.fromEntries(CAT_NAMES.map((n) => [n, { poked: -9, count: 0 }]));
 
 const catScene = new Scene('cats', {
@@ -174,7 +174,7 @@ const catScene = new Scene('cats', {
         const m = mood[name], lines = CONFIG.cats[name].lines;
         m.poked = now(); m.line = lines[m.count++ % lines.length];
         says.textContent = m.line; replay(plate, 'pop');
-        Sound.meow({ leo: 0.85, luka: 1, loki: 1.15, lola: 1.4 }[name]);
+        Sound.meow({ leo: 0.85, loki: 1, luka: 1.15, lola: 1.4 }[name]);
       } });
       btn.setAttribute('aria-label', `Pet ${name}`);
       k.pin(btn, x + 2, y - 4, k.slot - 4, 30);
@@ -418,7 +418,7 @@ tick(); setInterval(tick, 15000);
 const hasPhotos = CONFIG.photos.length > 0;
 $('wall-title').textContent = hasPhotos ? 'Us' : 'The kids';
 const wallText = hasPhotos ? 'US' : 'THE KIDS';
-const portraits = [['leo', 'b', 'Leo, employee of the month (self-elected)'], ['luka', 'h', 'Luka and The Tail'], ['loki', 'v', 'Loki, moments before the crime'], ['lola', 'm', 'Lola, CEO']];
+const portraits = [['leo', 'b', 'Leo, employee of the month (self-elected)'], ['loki', 'h', 'Loki and The Tail'], ['luka', 'v', 'Luka, moments before the crime'], ['lola', 'm', 'Lola, CEO']];
 function polaroid(pic, caption, i, big) {
   const card = h('button', { className: 'polaroid', type: 'button', onclick() {
     Sound.pop();
